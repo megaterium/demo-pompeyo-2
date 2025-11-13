@@ -1,0 +1,51 @@
+function:
+  name: DemoPompeyo2Fn
+  runtime: python3.12
+  handler: handler.lambda_handler
+  description: |
+    funcion demo
+  timeout: 120
+  memory_size: 256
+
+  # Layers (built-in Chask layers)
+  layers:
+    - foundationMinimal
+    - foundationApi
+  # Environment variables (optional)
+  # Uncomment and set BASE_DOMAIN for local development or custom environments
+  # environment:
+  #   BASE_DOMAIN: your-domain.ngrok-free.app  # Domain only, no https://
+
+  # Function parameters (define your custom parameters here)
+  parameters:
+    required:
+      - name: action
+        type: string
+        description: Action to perform
+
+    optional:
+      - name: verbose
+        type: boolean
+        description: Enable verbose logging
+        default: false
+
+  # Widget configuration (optional - for UI integration)
+  # Enable this to allow users to configure secrets and settings via the Chask UI
+  widget:
+    enabled: false
+    type: dynamic_widget
+    params: []
+      # Example widget parameters:
+      # - name: api_token
+      #   type: secret        # Stored securely in AWS Secrets Manager
+      #   required: true
+      #   description: API token for external service
+      #
+      # - name: api_url
+      #   type: string        # Plain text configuration
+      #   required: false
+      #   description: Custom API endpoint URL
+      #
+      # IMPORTANT: Parameter order matters if using resolve_positional()
+      # For robust parameter access, use the extract_widget_params() helper
+      # function in handler.py which handles both production and test formats
