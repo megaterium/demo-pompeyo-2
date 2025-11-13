@@ -3,7 +3,7 @@ function:
   runtime: python3.12
   handler: handler.lambda_handler
   description: |
-    funcion demo
+    Get 7-day weather forecast for any city using the free Open-Meteo API
   timeout: 120
   memory_size: 256
 
@@ -19,15 +19,9 @@ function:
   # Function parameters (define your custom parameters here)
   parameters:
     required:
-      - name: action
+      - name: city
         type: string
-        description: Action to perform
-
-    optional:
-      - name: verbose
-        type: boolean
-        description: Enable verbose logging
-        default: false
+        description: City name to get weather forecast for (e.g., "London", "New York", "Tokyo")
 
   # Widget configuration (optional - for UI integration)
   # Enable this to allow users to configure secrets and settings via the Chask UI

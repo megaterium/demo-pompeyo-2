@@ -1,10 +1,10 @@
 # DemoPompeyo2Fn
 
-funcion demo
+Get 7-day weather forecast for any city using the free Open-Meteo API.
 
 ## Overview
 
-This is a Chask organization-specific Lambda function deployed from GitHub.
+This is a Chask organization-specific Lambda function that provides weather forecasts for cities worldwide.
 
 ## Configuration
 
@@ -18,11 +18,7 @@ This is a Chask organization-specific Lambda function deployed from GitHub.
 
 ### Required
 
-- **action** (string): Action to perform
-
-### Optional
-
-- **verbose** (boolean): Enable verbose logging (default: false)
+- **city** (string): City name to get weather forecast for (e.g., "London", "New York", "Tokyo")
 
 ## Environment Variables
 
@@ -75,23 +71,20 @@ This function uses a **resilient handler pattern** that separates infrastructure
 
 ### Example Implementation
 
-```python
-# src/backend/function_logic.py
+This function fetches weather data using the Open-Meteo API:
 
-class FunctionBackend:
-    def process_request(self) -> str:
-        # 1. Extract parameters
-        tool_args = self._extract_tool_args()
-        action = tool_args.get("action")
+1. **Geocoding**: Converts city name to coordinates
+2. **Weather API**: Fetches 7-day forecast for those coordinates
+3. **Formatting**: Returns formatted weather data with:
+   - Daily high/low temperatures (°C)
+   - Weather conditions (clear, cloudy, rain, etc.)
+   - Precipitation amounts (mm)
 
-        # 2. Your business logic
-        result = my_custom_function(action)
-
-        # 3. Send response
-        self._send_response(result, is_error=False)
-
-        return result
-```
+**API Features:**
+- ✅ No API key required
+- ✅ Completely free
+- ✅ 7-day forecast
+- ✅ Global coverage
 
 **Benefits:**
 - ✅ Clean separation of concerns
@@ -122,8 +115,7 @@ Example `event.json`:
 {
   "organization_id": "test-org-uuid",
   "params": {
-    "action": "analyze",
-    "verbose": true
+    "city": "London"
   },
   "access_token": "test-token"
 }
