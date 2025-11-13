@@ -154,7 +154,8 @@ def send_response_to_orchestrator(
         )
 
         # Check if the API call actually succeeded
-        if response and response.get("status") == "success":
+        # API can return either {"status": "success"} or {"status_code": 200}
+        if response and (response.get("status") == "success" or response.get("status_code") == 200):
             logger.info(f"Response sent to orchestrator via Kafka")
             return True
         else:
